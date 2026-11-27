@@ -1,0 +1,236 @@
+/*
+ * Brew & Co. — design tokens (Tailwind CSS v4, CSS-first config)
+ *
+ * Adopt by replacing the body of app/globals.css with:
+ *
+ *   @import "tailwindcss";
+ *   @import "../docs/design/tokens/tokens.css";
+ *
+ * (or copy this file to app/tokens.css and import "./tokens.css").
+ *
+ * Three layers:
+ *   1. Primitives  — raw palette, in @theme so every value is also a utility (bg-crema, text-roast…).
+ *   2. Semantic    — role-based CSS variables (--surface, --ink…) that switch for dark mode.
+ *   3. Bridge      — @theme inline maps the semantic vars to utilities (bg-surface, text-ink…).
+ * Components use layer 3 for anything that should follow the theme,
+ * and layer 1 only for fixed brand colors (plate tones).
+ */
+
+/* ───────────────────────── 1. Primitives ───────────────────────── */
+@theme {
+  /* Remove Tailwind's default palette so only brand colors exist. */
+  --color-*: initial;
+
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Grounds */
+  --color-milk: #fdf3ef;      /* page / secondary sections */
+  --color-crema: #f5e6da;     /* hero + primary ground */
+  --color-foam: #fffaf7;      /* raised surfaces on crema */
+  --color-husk: #e3d0c2;      /* hairlines, dividers */
+
+  /* Ink (warm browns, never neutral grey/black) */
+  --color-espresso: #2a1a13;  /* headings, primary button, body on light */
+  --color-mocha: #4a3329;     /* hover state of espresso */
+  --color-cocoa: #6e5b52;     /* secondary text — 5.3:1 on crema */
+  --color-chicory: #9a8679;   /* placeholder / disabled text (non-essential only) */
+
+  /* Accents */
+  --color-roast: #d2692b;     /* hero plate, large decorative fills */
+  --color-ember: #ef7b52;     /* CTA icon disc, highlights */
+  --color-rust: #8c3a1c;      /* prices, inline emphasis — 7.0:1 on milk */
+
+  /* Plate tones — the colored discs behind product art (decorative only) */
+  --color-plate-honey: #f0bf68;
+  --color-plate-mustard: #d3bc55;
+  --color-plate-sage: #2f7d5c;
+  --color-plate-coral: #ef7b52;
+  --color-plate-berry: #d45e6e;
+  --color-plate-roast: #d2692b;
+
+  /* Feedback */
+  --color-success: #2f7d5c;
+  --color-warning: #b7791f;
+  --color-danger: #b3261e;
+
+  /* ── Typography ── */
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-script: var(--font-poppins), ui-sans-serif, sans-serif; /* reserved; flourishes are SVG */
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Type scale — 16px base, ~1.25 ratio; display sizes step up to the hero. */
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.4;
+  --text-caption--letter-spacing: 0.06em;
+
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+
+  --text-lede: 1.125rem;
+  --text-lede--line-height: 1.7;
+
+  --text-title: 1.375rem;     /* product names, card titles */
+  --text-title--line-height: 1.25;
+  --text-title--letter-spacing: 0.01em;
+
+  --text-heading: 1.75rem;    /* section headings */
+  --text-heading--line-height: 1.2;
+  --text-heading--letter-spacing: -0.01em;
+
+  --text-headline: 2.25rem;   /* hero on mobile */
+  --text-headline--line-height: 1.15;
+  --text-headline--letter-spacing: -0.015em;
+
+  --text-display: 3.75rem;    /* hero on desktop */
+  --text-display--line-height: 1.12;
+  --text-display--letter-spacing: -0.02em;
+
+  /* ── Shape ── */
+  --radius-field: 0.75rem;    /* inputs that are not pills (textarea, select) */
+  --radius-panel: 1.5rem;     /* drawers, menus, dialogs */
+  --radius-frame: 2rem;       /* large rectangular photos */
+  /* Pills and plates use rounded-full. */
+
+  /* ── Elevation (warm-tinted, never grey) ── */
+  --shadow-float: 0 8px 24px -8px rgb(74 40 20 / 0.18);           /* menus, dropdowns */
+  --shadow-lift: 0 30px 60px -24px rgb(74 40 20 / 0.35);          /* hero product art */
+  --shadow-press: inset 0 2px 0 rgb(74 40 20 / 0.25);
+
+  /* ── Layout ── */
+  --container-page: 76rem;     /* max-w-page */
+  --container-prose: 34rem;    /* max-w-prose — hero lede ≈ 60ch */
+  --breakpoint-xs: 26rem;
+
+  /* ── Motion ── */
+  --ease-pour: cubic-bezier(0.2, 0.8, 0.2, 1);   /* decelerating, like a settling pour */
+  --ease-press: cubic-bezier(0.4, 0, 0.6, 1);
+  --animate-plate-in: plate-in 700ms var(--ease-pour) both;
+  --animate-art-drop: art-drop 900ms var(--ease-pour) 150ms both;
+  --animate-hero-settle: hero-settle 1400ms var(--ease-pour) both; /* photo hero: slow zoom-out */
+
+  @keyframes hero-settle {
+    from { transform: scale(1.06); }
+    to   { transform: scale(1); }
+  }
+
+  @keyframes plate-in {
+    from { transform: scale(0.6); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+  }
+  @keyframes art-drop {
+    from { transform: translateY(-24px); opacity: 0; }
+    to   { transform: translateY(0);     opacity: 1; }
+  }
+}
+
+/* ───────────────────────── 2. Semantic ───────────────────────── */
+:root {
+  color-scheme: light;
+
+  --surface: var(--color-milk);
+  --surface-hero: var(--color-crema);
+  --surface-raised: var(--color-white);
+  --ink: var(--color-espresso);
+  --ink-muted: var(--color-cocoa);
+  --ink-subtle: var(--color-chicory);
+  --ink-inverse: var(--color-foam);
+  --line: var(--color-husk);
+  --accent: var(--color-ember);
+  --price: var(--color-rust);
+  --action: var(--color-espresso);
+  --action-hover: var(--color-mocha);
+  --on-action: var(--color-foam);
+  --focus: var(--color-espresso);
+  --error: var(--color-danger);      /* 6.0:1 on milk */
+}
+
+/* Dark roast: same hierarchy, inverted grounds. Plates keep their tones. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --surface: #1f1612;
+    --surface-hero: #2a1d17;
+    --surface-raised: #36261e;
+    --ink: #f7ebe2;
+    --ink-muted: #cbb6a8;
+    --ink-subtle: #9a8679;
+    --ink-inverse: var(--color-espresso);
+    --line: #4a3329;
+    --accent: var(--color-ember);
+    --price: #f2a27f;
+    --action: var(--color-crema);
+    --action-hover: #ffffff;
+    --on-action: var(--color-espresso);
+    --focus: var(--color-crema);
+    --error: #ff9b8f;                 /* 8.8:1 on the dark ground */
+  }
+}
+
+/*
+ * On-photo scope: text and controls placed over a darkened photo (the photo hero).
+ * Swaps the semantic roles locally so Button, focus rings and text read light-on-dark
+ * in both light and dark mode. Always pair with the espresso scrim — never put it
+ * on an un-scrimmed photo.
+ */
+.on-photo {
+  --ink: var(--color-foam);
+  --ink-muted: #f1e2d6;
+  --action: var(--color-crema);
+  --action-hover: var(--color-white);
+  --on-action: var(--color-espresso);
+  --focus: var(--color-crema);
+}
+
+/* ───────────────────────── 3. Bridge ───────────────────────── */
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-hero: var(--surface-hero);
+  --color-surface-raised: var(--surface-raised);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-ink-inverse: var(--ink-inverse);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-price: var(--price);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-on-action: var(--on-action);
+  --color-focus: var(--focus);
+  --color-error: var(--error);
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 1ms !important;
+      animation-delay: 0ms !important;
+      transition-duration: 1ms !important;
+    }
+  }
+}

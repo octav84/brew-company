@@ -1,0 +1,31 @@
+name,category,description,price,badge
+Espresso,Espresso drinks,"A double shot of our house blend, with notes of dark chocolate and cherry.",2.80,
+Americano,Espresso drinks,Two espresso shots topped up with hot water for a longer and lighter cup.,3.30,
+Cortado,Espresso drinks,Equal parts espresso and steamed milk in a small glass.,3.50,House favourite
+Flat White,Espresso drinks,A double ristretto with a thin layer of velvety microfoam.,3.80,Popular
+Cappuccino,Espresso drinks,"Espresso with steamed milk and a deep cap of foam, dusted with cocoa on request.",3.80,Popular
+Caffè Latte,Espresso drinks,Espresso with plenty of steamed milk and a light layer of foam.,3.90,
+Mocha,Espresso drinks,"Espresso, house-made chocolate sauce and steamed milk, finished with cocoa.",4.30,
+Honey Cinnamon Latte,Espresso drinks,Latte sweetened with local wildflower honey and a pinch of Ceylon cinnamon.,4.50,House favourite
+Butter Croissant,Pastries,"Laminated with French butter and baked every morning, flaky outside and soft inside.",3.20,Popular
+Pain au Chocolat,Pastries,Croissant dough rolled around two batons of dark chocolate.,3.50,
+Almond Croissant,Pastries,"Twice-baked croissant filled with almond frangipane, topped with toasted almonds.",3.90,House favourite
+Cinnamon Roll,Pastries,"Soft brioche swirl with brown sugar and cinnamon, finished with cream cheese glaze.",3.80,Popular
+Blueberry Muffin,Pastries,Buttermilk muffin packed with blueberries under a crunchy streusel top.,3.30,
+Banana Bread,Pastries,"A thick slice of moist banana loaf with walnuts, served warm with butter.",3.40,
+Morning Glory Scone,Pastries,"Carrot, apple, raisin and coconut scone with a light orange glaze.",3.40,
+Ham & Gruyère Croissant,Sandwiches,"Butter croissant with smoked ham, melted Gruyère and Dijon mustard.",7.50,Popular
+Turkey Pesto Panini,Sandwiches,"Roast turkey, basil pesto, provolone and roasted tomato on pressed ciabatta.",8.50,
+Caprese Focaccia,Sandwiches,"Fresh mozzarella, tomato, basil and balsamic glaze on rosemary focaccia.",7.95,
+Egg & Cheddar Brioche,Sandwiches,"Soft-scrambled eggs, aged cheddar and chives on a toasted brioche bun.",6.50,House favourite
+Smoked Salmon Bagel,Sandwiches,"Everything bagel with smoked salmon, cream cheese, capers and red onion.",9.25,
+Roasted Veggie Wrap,Sandwiches,"Roasted peppers, courgette, hummus, feta and spinach in a wholewheat wrap.",7.50,
+Chicken Avocado Club,Sandwiches,"Grilled chicken, bacon, avocado, lettuce and tomato on toasted sourdough.",9.50,Popular
+Iced Latte,Cold drinks,Double espresso over ice with cold milk of your choice.,4.20,Popular
+Cold Brew,Cold drinks,"Steeped for 18 hours for a smooth, low-acid coffee served over ice.",3.90,House favourite
+Caramel Cold Brew,Cold drinks,Our cold brew with house caramel and a splash of cream.,4.50,
+Iced Mocha,Cold drinks,"Espresso, chocolate sauce and cold milk over ice, topped with whipped cream.",4.60,
+Mocha Freeze,Cold drinks,"Blended espresso, chocolate and ice topped with whipped cream and chocolate drizzle.",5.20,Popular
+Iced Matcha Latte,Cold drinks,Ceremonial-grade matcha whisked and poured over ice with milk.,4.60,
+Sparkling Lemonade,Cold drinks,Fresh-squeezed lemon and cane sugar topped with sparkling water.,3.50,
+Peach Iced Tea,Cold drinks,Black tea brewed in-house and shaken with white peach purée.,3.60,
