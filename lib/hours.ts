@@ -13,24 +13,26 @@ const LAST_BOOKING_BEFORE_CLOSE = 60;
 
 type Hours = { open: string; close: string };
 
-/** Index = day of week, 0 = Sunday. Fridays stay open late for Open Mic Night. */
-export const OPENING_HOURS: Hours[] = [
-  { open: "08:30", close: "17:00" }, // Sun
-  { open: "07:30", close: "18:00" }, // Mon
-  { open: "07:30", close: "18:00" }, // Tue
-  { open: "07:30", close: "18:00" }, // Wed
-  { open: "07:30", close: "18:00" }, // Thu
-  { open: "07:30", close: "22:00" }, // Fri
-  { open: "08:30", close: "17:00" }, // Sat
+/** Index = day of week, 0 = Sunday. null = closed. */
+export const OPENING_HOURS: (Hours | null)[] = [
+  null, // Sun
+  { open: "06:00", close: "20:00" }, // Mon
+  { open: "06:00", close: "20:00" }, // Tue
+  { open: "06:00", close: "20:00" }, // Wed
+  { open: "06:00", close: "20:00" }, // Thu
+  { open: "06:00", close: "20:00" }, // Fri
+  { open: "07:00", close: "21:00" }, // Sat
 ];
 
-const range = (day: number) => `${OPENING_HOURS[day].open} to ${OPENING_HOURS[day].close}`;
+const range = (day: number) => {
+  const hours = OPENING_HOURS[day];
+  return hours ? `${hours.open} to ${hours.close}` : "Closed";
+};
 
 /** Footer summary, built from OPENING_HOURS so it can never disagree with the booking slots. */
 export const HOURS_SUMMARY = [
-  { days: "Monday to Thursday", hours: range(1) },
-  { days: "Friday", hours: range(5) },
-  { days: "Saturday and Sunday", hours: range(6) },
+  { days: "Monday to Friday", hours: range(1) },
+  { days: "Saturday", hours: range(6) },
 ];
 
 const toMinutes = (hhmm: string) => {
@@ -74,7 +76,9 @@ export function dayOfWeek(date: string): number {
  */
 export function slotsFor(date: string, now: Date = new Date()): string[] {
   if (!isValidDateString(date)) return [];
-  const { open, close } = OPENING_HOURS[dayOfWeek(date)];
+  const hours = OPENING_HOURS[dayOfWeek(date)];
+  if (!hours) return [];
+  const { open, close } = hours;
   const first = toMinutes(open);
   const last = toMinutes(close) - LAST_BOOKING_BEFORE_CLOSE;
   const earliest = date === londonToday(now) ? londonMinutesNow(now) + SLOT_MINUTES : 0;
